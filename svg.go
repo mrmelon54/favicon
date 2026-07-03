@@ -7,6 +7,7 @@ import (
 	"github.com/tdewolff/canvas"
 	"github.com/tdewolff/canvas/renderers"
 	"github.com/tdewolff/canvas/renderers/svg"
+	"github.com/tdewolff/canvas/image"
 	"image/color"
 	"strings"
 )
@@ -37,10 +38,7 @@ func (favicon *Svg) generate() {
 	}
 
 	face := fontFamily.Face(100, canvas.White, canvas.FontBold, canvas.FontNormal)
-	fontPath, _, err := face.ToPath(string(favicon.letter))
-	if err != nil {
-		panic(err)
-	}
+	fontPath, _ := face.ToPath(string(favicon.letter))
 
 	ctx.SetFillColor(color.White)
 	ctx.Translate(16, -10)
@@ -56,7 +54,7 @@ func (favicon *Svg) getB() uint8 { return uint8(favicon.color) }
 func (favicon *Svg) ProduceSvg() ([]byte, error) {
 	favicon.generate()
 	b := new(bytes.Buffer)
-	err := renderers.SVG(&svg.Options{EmbedFonts: false, SubsetFonts: false, ImageEncoding: canvas.Lossless})(b, favicon.c)
+	err := renderers.SVG(&svg.Options{EmbedFonts: false, SubsetFonts: false, ImageEncoding: image.Lossless})(b, favicon.c)
 	if err != nil {
 		return nil, err
 	}
